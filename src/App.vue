@@ -13,7 +13,17 @@ const variants = ref([
 { id: 2, color: 'blue', image: socksBlueImage }
 ])
 
-const sizes = ref(['S', 'M', 'L', 'XL'])
+const sizes = ref(['S', 'M', 'L', 'XL']) 
+
+const cart = ref(0)
+
+const addToCart = () => cart.value += 1
+const removeFromCart = () => cart.value -= 1
+
+const updateImage = (variantImage) => {
+  image.value = variantImage
+}
+
 </script>
 
 <template>
@@ -32,9 +42,15 @@ const sizes = ref(['S', 'M', 'L', 'XL'])
           <ul>
             <li v-for="detail in details">{{ detail }}</li>
           </ul>
-          <div v-for="variant in variants" :key="variant.id">{{  variant.color }}</div>
+          <div v-for="variant in variants" 
+          :key="variant.id"
+          @mouseover="updateImage(variant.image)"
+          >
+            {{  variant.color }}</div>
           <div v-for="size in sizes" :key="size">{{ size }}</div>
-      </div>
+          <button class="button" @click="addToCart">Add to Cart</button>
+          <button class="button" @click="removeFromCart">Remove from Cart</button>
+        </div>
     </div>
   </div>
 </template>
