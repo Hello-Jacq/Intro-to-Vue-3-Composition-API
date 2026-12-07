@@ -9,8 +9,9 @@ const inStock = ref(true)
 const details = ref(['50% cotton', '30% wool', '20% polyester'])
 
 const variants = ref([
-  { id: 1, color: 'green', image: socksGreenImage },
-{ id: 2, color: 'blue', image: socksBlueImage }
+  { id: 2234, color: 'green', image: socksGreenImage },
+{ id: 2235, color: 'blue', image: socksBlueImage },
+{ id: 2001, color: 'outOfStock', image: out-of-stockImage }
 ])
 
 const sizes = ref(['S', 'M', 'L', 'XL']) 
@@ -19,6 +20,8 @@ const cart = ref(0)
 
 const addToCart = () => cart.value += 1
 const removeFromCart = () => cart.value -= 1
+
+const isActive = true
 
 const updateImage = (variantImage) => {
   image.value = variantImage
@@ -45,12 +48,18 @@ const updateImage = (variantImage) => {
           <div v-for="variant in variants" 
           :key="variant.id"
           @mouseover="updateImage(variant.image)"
-          >
-            {{  variant.color }}</div>
-          <div v-for="size in sizes" :key="size">{{ size }}</div>
-          <button class="button" @click="addToCart">Add to Cart</button>
-          <button class="button" @click="removeFromCart">Remove from Cart</button>
+          class="color-circle active"
+         </div>
+          </div>
+          <button
+          class="button"
+          :class="{ disabled: !inStock }"
+          v-on:click="addToCart"
+          :disabled="!inStock"
+          > 
+        </button>
         </div>
-    </div>
-  </div>
+        <div <img :src="image" 
+        :class="{ 'out-of-stock-img': !inStock }">
+        </div> 
 </template>
