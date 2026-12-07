@@ -1,4 +1,4 @@
-<script setup></script>
+<script setup>
 import { ref } from 'vue'
 
 const product = ref('Socks')
