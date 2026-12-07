@@ -1,16 +1,17 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import socksGreenImage from'./assets/images/socks_green.jpeg'
 
 const product = ref('Socks')
-const image = ref(socksGreenImage)
-const inStock = ref(true)
+const brand = ref('Vue Mastery')
+
+const selectedVariant = ref(0)
 
 const details = ref(['50% cotton', '30% wool', '20% polyester'])
 
 const variants = ref([
-  { id: 2234, color: 'green', image: socksGreenImage },
-{ id: 2235, color: 'blue', image: socksBlueImage },
+  { id: 2234, color: 'green', image: socksGreenImage, quantity: 50 },
+{ id: 2235, color: 'blue', image: socksBlueImage, quantity: 0 },
 { id: 2001, color: 'outOfStock', image: out-of-stockImage }
 ])
 
@@ -18,13 +19,30 @@ const sizes = ref(['S', 'M', 'L', 'XL'])
 
 const cart = ref(0)
 
+const onSale = ref(true)
+
+const saleMessage = computed(() => {
+  return onSale.value ? brand.value + ' ' + product.value + ' is on sale' : ''
+})
+const title = computed(() => {
+  return brand.value + ' ' + product.value
+})
+const image = computed(() => {
+  return variants.value[selectedVariant.value].image
+})
+
+const inStock = computed(() => {
+  return variants.value[selectedVariant.value].quantity > 0
+})
+
 const addToCart = () => cart.value += 1
 const removeFromCart = () => cart.value -= 1
 
 const isActive = true
 
-const updateImage = (variantImage) => {
-  image.value = variantImage
+const updateVariant = (index) => {
+  selectedVariant.value = index
+
 }
 
 </script>
@@ -38,14 +56,14 @@ const updateImage = (variantImage) => {
       </div>
       <div class="product-info">
         <h1>Socks</h1>
-          <h1>{{ product }}</h1>
+          <h1>{{ title }}</h1>
           <p v-if="inStock">In Stock</p>
           <p v-else-if="inventory <= 10 && inventory > 0">Almost sold out!</p>
           <p v-else>Out of Stock</p>
           <ul>
             <li v-for="detail in details">{{ detail }}</li>
           </ul>
-          <div v-for="variant in variants" 
+          <div v-for="(variant, index) in variants" 
           :key="variant.id"
           @mouseover="updateImage(variant.image)"
           class="color-circle active"
