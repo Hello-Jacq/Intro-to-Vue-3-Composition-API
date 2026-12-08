@@ -1,5 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
+import ReviewForm from '@/components/ReviewForm.vue'
+import ReviewList from '@/components/ReviewList.vue'
 import socksGreenImage from '@/assets/images/socks_green.jpeg'
 import socksBlueImage from '@/assets/images/socks_blue.jpeg'
 import outOfStockImage from '@/assets/images/out_of_stock.jpeg'
@@ -34,6 +36,8 @@ const sizes = ref(['S', 'M', 'L', 'XL'])
 
 const onSale = ref(true)
 
+const reviews = ref([])
+
 const addToCart = () => {
     emit('add-to-cart', variants.value[selectedVariant.value].id )
 }
@@ -64,6 +68,9 @@ else {
 }
 })
 
+const addReview = (review) => {
+  reviews.value.push(review)
+}
 </script>
 
 <template>
@@ -109,4 +116,6 @@ else {
         <div <img :src="image" 
         :class="{ 'out-of-stock-img': !inStock }">
         </div> 
+        <ReviewList v-if="reviews.length > 0" :reviews="reviews"></ReviewList>
+        <ReviewForm @review-submitted="addReview"></ReviewForm>
 </template>
