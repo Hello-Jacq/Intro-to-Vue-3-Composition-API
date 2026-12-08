@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import socksGreenImage from '@/assets/images/socks_green.jpeg'
 import socksBlueImage from '@/assets/images/socks_blue.jpeg'
+import outOfStockImage from '@/assets/images/out_of_stock.jpeg'
 
 const props = defineProps({
   premium: {
@@ -14,6 +15,8 @@ const props = defineProps({
   }
 })
 
+const emit = defineEmits(['add-to-cart', 'remove-from-cart'])
+
 const product = ref('Socks')
 const brand = ref('Vue Mastery')
 
@@ -23,13 +26,21 @@ const ProductDetails = ref(['50% cotton', '30% wool', '20% polyester'])
 
 const variants = ref([
   { id: 2234, color: 'green', image: socksGreenImage, quantity: 50 },
-{ id: 2235, color: 'blue', image: socksBlueImage, quantity: 0 },
-{ id: 2001, color: 'outOfStock', image: out-of-stockImage }
+  { id: 2235, color: 'blue', image: socksBlueImage, quantity: 0 },
+  { id: 2001, color: 'outOfStock', image: outOfStockImage }
 ])
 
 const sizes = ref(['S', 'M', 'L', 'XL']) 
 
 const onSale = ref(true)
+
+const addToCart = () => {
+    emit('add-to-cart', variants.value[selectedVariant.value].id )
+}
+
+const productRemoval = () => {
+  emit('remove-from-cart', variants.value[selectedVariant.value].id)
+}
 
 const saleMessage = computed(() => {
   return onSale.value ? brand.value + ' ' + product.value + ' is on sale' : ''
@@ -52,7 +63,7 @@ else {
   return 2.99
 }
 })
-const addToCart = () => cart.value += 1
+
 </script>
 
 <template>
@@ -75,14 +86,24 @@ const addToCart = () => cart.value += 1
           :key="variant.id"
           @mouseover="selectedVariant = index"
           class="color-circle active"
+          :style="{ backgroundColor: variant.color }"
          </div>
           </div>
           <button
           class="button"
-          :class="{ disabled: !inStock }"
-          v-on:click="addToCart"
+          :class="{ disabledButton: !inStock }"
           :disabled="!inStock"
+          @click="addToCart"
           > 
+          Add to Cart
+        </button>
+        <button
+          class="button"
+          :class="{ disabledButton: !inStock }"
+          :disabled="!inStock"
+          @click="productRemoval"
+        > 
+          Remove from Cart
         </button>
         </div>
         <div <img :src="image" 
